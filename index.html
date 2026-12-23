@@ -351,7 +351,6 @@
                     <button type="button" class="btn btn-outline" onclick="exportarDirectorioFiltrado()">⬇ Descargar Excel</button>
                 </div>
 
-                <!-- Botones de filtro rápido -->
                 <div style="display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;">
                     <button type="button" class="btn-filter active" id="filtro-todos" onclick="setFiltroCategoria('todos')">Todos (<span id="cnt-todos">0</span>)</button>
                     <button type="button" class="btn-filter" id="filtro-jovenes" onclick="setFiltroCategoria('jovenes')">🟢 Jóvenes 18–30 (<span id="cnt-jovenes">0</span>)</button>
@@ -383,7 +382,6 @@
         <!-- SECCIÓN 4: ESTADÍSTICAS CON FILTRO POR ZONA               -->
         <!-- ========================================================= -->
         <div id="vista-estadisticas" class="hidden">
-            <!-- Selector de filtro de zona para estadísticas -->
             <div class="card" style="padding: 14px 18px;">
                 <label style="margin-bottom: 6px;">📍 Filtrar estadísticas por Localidad o Fraccionamiento:</label>
                 <select id="filtroZonaEstadisticas" style="margin-bottom: 0;" onchange="renderizarEstadisticas()">
@@ -418,19 +416,16 @@
                 </div>
             </div>
 
-            <!-- Desglose por Localidad / Colonia -->
             <div class="card">
                 <h2 class="card-title">📍 Registrados por Localidad / Fraccionamiento</h2>
                 <div id="chartLocalidades"></div>
             </div>
 
-            <!-- Desglose por Evento -->
             <div class="card">
                 <h2 class="card-title">📅 Asistencia por Evento</h2>
                 <div id="chartEventos"></div>
             </div>
 
-            <!-- Desglose de Hijos -->
             <div class="card">
                 <h2 class="card-title">👨‍👩‍👧‍👦 Composición de Familias con Hijos</h2>
                 <div id="chartHijos"></div>
@@ -559,13 +554,13 @@
     function inicializarSelectoresUbicacion() {
         ['selectLocalidad', 'editSelectLocalidad'].forEach(id => {
             const el = document.getElementById(id);
-            el.innerHTML = `<option value="">-- Selecciona localidad o colonia --</option>` +
-                LISTA_LOCALIDADES.map(l => `<option value="${l}">${l}</option>`).join('');
+            el.innerHTML = '<option value="">-- Selecciona localidad o colonia --</option>' +
+                LISTA_LOCALIDADES.map(l => '<option value="' + l + '">' + l + '</option>').join('');
         });
         ['selectFraccionamiento', 'editSelectFraccionamiento'].forEach(id => {
             const el = document.getElementById(id);
-            el.innerHTML = `<option value="">-- Elige un fraccionamiento --</option>` +
-                LISTA_FRACCIONAMIENTOS.map(f => `<option value="${f}">${f}</option>`).join('');
+            el.innerHTML = '<option value="">-- Elige un fraccionamiento --</option>' +
+                LISTA_FRACCIONAMIENTOS.map(f => '<option value="' + f + '">' + f + '</option>').join('');
         });
     }
     inicializarSelectoresUbicacion();
@@ -593,7 +588,7 @@
         return edad >= 0 ? edad : null;
     }
 
-    function mostrarClasificacionEdad(prefijo = '') {
+    function mostrarClasificacionEdad(prefijo) {
         const inputId = prefijo === 'edit' ? 'editFechaNac' : 'fechaNac';
         const previewId = prefijo === 'edit' ? 'editEdadPreview' : 'edadPreview';
         const fecha = document.getElementById(inputId).value;
@@ -607,9 +602,9 @@
 
         div.classList.remove('hidden');
         if (edad >= 18 && edad <= 30) {
-            div.innerHTML = `<span style="color:#15803d;">🟢 ${edad} años • Clasificado: Joven (18–30)</span>`;
+            div.innerHTML = '<span style="color:#15803d;">🟢 ' + edad + ' años • Clasificado: Joven (18–30)</span>';
         } else {
-            div.innerHTML = `<span style="color:#6b7280;">Edad: ${edad} años</span>`;
+            div.innerHTML = '<span style="color:#6b7280;">Edad: ' + edad + ' años</span>';
         }
     }
 
@@ -621,7 +616,7 @@
         const t = document.getElementById('toast');
         t.textContent = msg;
         t.style.display = 'block';
-        setTimeout(() => t.style.display = 'none', 3200);
+        setTimeout(() => { t.style.display = 'none'; }, 3200);
     }
 
     async function apiCall(payload) {
@@ -677,7 +672,7 @@
                 asistencias = resp.asistencias || [];
                 eventos = resp.eventos || [];
 
-                document.getElementById('totalDirectorio').textContent = `${directorio.length} registrados`;
+                document.getElementById('totalDirectorio').textContent = directorio.length + ' registrados';
                 document.getElementById('cnt-todos').textContent = directorio.length;
                 document.getElementById('cnt-jovenes').textContent = directorio.filter(p => p.esJoven === 'Sí').length;
                 document.getElementById('cnt-negocios').textContent = directorio.filter(p => p.tieneNegocio === 'Sí').length;
@@ -735,7 +730,7 @@
         };
     }
 
-    function manejarCambioLocalidad(prefijo = '') {
+    function manejarCambioLocalidad(prefijo) {
         const ids = getPrefijoIds(prefijo);
         const loc = document.getElementById(ids.selLoc).value;
         const boxFracc = document.getElementById(ids.boxFracc);
@@ -761,7 +756,7 @@
         }
     }
 
-    function manejarCambioFraccionamiento(prefijo = '') {
+    function manejarCambioFraccionamiento(prefijo) {
         const ids = getPrefijoIds(prefijo);
         const fracc = document.getElementById(ids.selFracc).value;
         const boxOtra = document.getElementById(ids.boxOtra);
@@ -778,15 +773,15 @@
         }
     }
 
-    function obtenerUbicacionFinal(prefijo = '') {
+    function obtenerUbicacionFinal(prefijo) {
         const ids = getPrefijoIds(prefijo);
         const loc = document.getElementById(ids.selLoc).value;
         if (loc === 'Fraccionamiento') {
             const fracc = document.getElementById(ids.selFracc).value;
             if (fracc === 'Otro') {
-                return `Fracc. ${document.getElementById(ids.inpOtra).value.trim()}`;
+                return 'Fracc. ' + document.getElementById(ids.inpOtra).value.trim();
             }
-            return `Fracc. ${fracc}`;
+            return 'Fracc. ' + fracc;
         }
         if (loc === 'Otro') {
             return document.getElementById(ids.inpOtra).value.trim();
@@ -794,7 +789,7 @@
         return loc;
     }
 
-    function toggleHijos(mostrar, prefijo = '') {
+    function toggleHijos(mostrar, prefijo) {
         const ids = getPrefijoIds(prefijo);
         const box = document.getElementById(ids.boxHijos);
         const cant = document.getElementById(ids.cantHijos);
@@ -809,7 +804,7 @@
         }
     }
 
-    function toggleNegocio(mostrar, prefijo = '') {
+    function toggleNegocio(mostrar, prefijo) {
         const ids = getPrefijoIds(prefijo);
         const div = document.getElementById(ids.boxNeg);
         const input = document.getElementById(ids.inpNeg);
@@ -830,22 +825,21 @@
 
         const matches = directorio.filter(p => normalizarTexto(p.nombre).includes(texto));
         if (matches.length === 0) {
-            cont.innerHTML = `<p style="font-size:0.85rem; color:#6b7280; margin:0;">No está en la base de datos. Puedes registrarlo abajo.</p>`;
+            cont.innerHTML = '<p style="font-size:0.85rem; color:#6b7280; margin:0;">No está en la base de datos. Puedes registrarlo abajo.</p>';
             return;
         }
 
         matches.forEach(p => {
-            const jovenBadge = p.esJoven === 'Sí' ? `<span class="badge-joven">Joven (${p.edad} años)</span>` : '';
-            const negBadge = p.tieneNegocio === 'Sí' ? `<span class="badge-negocio">🏪 ${p.nombreNegocio}</span>` : '';
+            const jovenBadge = p.esJoven === 'Sí' ? '<span class="badge-joven">Joven (' + p.edad + ' años)</span>' : '';
+            const negBadge = p.tieneNegocio === 'Sí' ? '<span class="badge-negocio">🏪 ' + p.nombreNegocio + '</span>' : '';
             const div = document.createElement('div');
             div.className = 'search-item';
-            div.innerHTML = `
-                <div class="search-info">
-                    <strong>${p.nombre} ${jovenBadge} ${negBadge}</strong>
-                    <span>${p.localidad} • Tel: ${p.telefono}</span>
-                </div>
-                <button type="button" class="btn-edit" onclick="abrirModalEditar('${p.id}')">✏️ Editar</button>
-            `;
+            div.innerHTML =
+                '<div class="search-info">' +
+                    '<strong>' + p.nombre + ' ' + jovenBadge + ' ' + negBadge + '</strong>' +
+                    '<span>' + p.localidad + ' • Tel: ' + p.telefono + '</span>' +
+                '</div>' +
+                '<button type="button" class="btn-edit" onclick="abrirModalEditar(\'' + p.id + '\')">✏️ Editar</button>';
             cont.appendChild(div);
         });
     }
@@ -864,7 +858,7 @@
         const existente = directorio.find(p => normalizarTexto(p.nombre) === nombreInput);
         if (existente) {
             alerta.classList.remove('hidden');
-            alerta.innerHTML = `<strong>⚠️ Esta persona ya está registrada:</strong> ${existente.nombre} (${existente.localidad}). Si necesitas corregir sus datos, ve a la pestaña <strong>Directorio</strong>.`;
+            alerta.innerHTML = '<strong>⚠️ Esta persona ya está registrada:</strong> ' + existente.nombre + ' (' + existente.localidad + '). Si necesitas corregir sus datos, ve a la pestaña <strong>Directorio</strong>.';
             btnGuardar.disabled = true;
         } else {
             alerta.classList.add('hidden');
@@ -904,7 +898,7 @@
         try {
             const resp = await apiCall({ action: 'nuevoRegistro', persona });
             if (resp.status === 'ok') {
-                mostrarToast(`✅ Registrado en directorio: ${persona.nombre}`);
+                mostrarToast('✅ Registrado en directorio: ' + persona.nombre);
                 document.getElementById('formRegistro').reset();
                 document.getElementById('edadPreview').classList.add('hidden');
                 manejarCambioLocalidad('');
@@ -956,7 +950,7 @@
             const resp = await apiCall({
                 action: 'crearEvento',
                 nombreEvento: nombreEvento,
-                creadoPor: `${usuarioActivo.nombre} (${usuarioActivo.telefono})`
+                creadoPor: usuarioActivo.nombre + ' (' + usuarioActivo.telefono + ')'
             });
 
             if (resp.status === 'ok') {
@@ -965,7 +959,7 @@
                 input.value = '';
                 document.getElementById('panelNuevoEvento').classList.add('hidden');
                 alCambiarEvento();
-                mostrarToast(`✅ Evento creado: ${nombreEvento}`);
+                mostrarToast('✅ Evento creado: ' + nombreEvento);
             } else {
                 alert(resp.message);
             }
@@ -977,17 +971,17 @@
         }
     }
 
-    function renderizarEventos(seleccionarNombre = null) {
+    function renderizarEventos(seleccionarNombre) {
         const select = document.getElementById('selectEvento');
         const valorPrevio = seleccionarNombre || select.value;
 
         if (eventos.length === 0) {
-            select.innerHTML = `<option value="">-- Crea un evento para empezar --</option>`;
+            select.innerHTML = '<option value="">-- Crea un evento para empezar --</option>';
             return;
         }
 
         select.innerHTML = eventos.map(ev =>
-            `<option value="${ev.nombre}">${ev.nombre} (${ev.fecha})</option>`
+            '<option value="' + ev.nombre + '">' + ev.nombre + ' (' + ev.fecha + ')</option>'
         ).join('');
 
         if (valorPrevio && eventos.some(e => e.nombre === valorPrevio)) {
@@ -998,7 +992,7 @@
     function alCambiarEvento() {
         const evento = document.getElementById('selectEvento').value;
         const filtradas = evento ? asistencias.filter(a => a.evento === evento) : [];
-        document.getElementById('contadorAsistentes').textContent = `${filtradas.length} asistentes`;
+        document.getElementById('contadorAsistentes').textContent = filtradas.length + ' asistentes';
         renderizarTablaAsistencias(filtradas);
         buscarParaAsistencia();
     }
@@ -1020,33 +1014,35 @@
         const matches = directorio.filter(p => normalizarTexto(p.nombre).includes(texto));
 
         if (matches.length === 0) {
-            cont.innerHTML = `<p style="font-size:0.85rem; color:#6b7280; margin:0;">No encontrado. Ve a la pestaña <strong>"👤 Registrar"</strong> para darlo de alta primero.</p>`;
+            cont.innerHTML = '<p style="font-size:0.85rem; color:#6b7280; margin:0;">No encontrado. Ve a la pestaña <strong>"👤 Registrar"</strong> para darlo de alta primero.</p>';
             return;
         }
 
         matches.forEach(p => {
-            const jovenBadge = p.esJoven === 'Sí' ? `<span class="badge-joven">Joven</span>` : '';
-            const neg = p.tieneNegocio === 'Sí' ? ` • Negocio: ${p.nombreNegocio}` : '';
+            const jovenBadge = p.esJoven === 'Sí' ? '<span class="badge-joven">Joven</span>' : '';
+            const neg = p.tieneNegocio === 'Sí' ? ' • Negocio: ' + p.nombreNegocio : '';
             const yaRegistrado = eventoActual && yaTieneAsistenciaEnEvento(p.nombre, eventoActual);
             const div = document.createElement('div');
             div.className = 'search-item';
 
             const botonHtml = yaRegistrado
-                ? `<span class="badge-gray">✓ Ya registró asistencia</span>`
-                : `<button class="btn btn-success" onclick='marcarAsistencia(${JSON.stringify(p)})'>✓ Registrar Asistencia</button>`;
+                ? '<span class="badge-gray">✓ Ya registró asistencia</span>'
+                : '<button class="btn btn-success" onclick="marcarAsistenciaPorId(\'' + p.id + '\')">✓ Registrar Asistencia</button>';
 
-            div.innerHTML = `
-                <div class="search-info">
-                    <strong>${p.nombre} ${jovenBadge}</strong>
-                    <span>${p.localidad} • Tel: ${p.telefono}${neg}</span>
-                </div>
-                ${botonHtml}
-            `;
+            div.innerHTML =
+                '<div class="search-info">' +
+                    '<strong>' + p.nombre + ' ' + jovenBadge + '</strong>' +
+                    '<span>' + p.localidad + ' • Tel: ' + p.telefono + neg + '</span>' +
+                '</div>' +
+                botonHtml;
             cont.appendChild(div);
         });
     }
 
-    async function marcarAsistencia(persona) {
+    async function marcarAsistenciaPorId(idPersona) {
+        const persona = directorio.find(p => String(p.id) === String(idPersona));
+        if (!persona) return;
+
         const evento = document.getElementById('selectEvento').value;
         if (!evento) {
             alert("⚠️ Primero selecciona o crea un Evento en la parte superior.");
@@ -1054,7 +1050,7 @@
         }
 
         if (yaTieneAsistenciaEnEvento(persona.nombre, evento)) {
-            alert(`"${persona.nombre}" ya tiene asistencia registrada en este evento.`);
+            alert('"' + persona.nombre + '" ya tiene asistencia registrada en este evento.');
             return;
         }
 
@@ -1064,10 +1060,10 @@
                 action: 'registrarAsistencia',
                 persona: persona,
                 evento: evento,
-                registradoPor: `${usuarioActivo.nombre} (${usuarioActivo.telefono})`
+                registradoPor: usuarioActivo.nombre + ' (' + usuarioActivo.telefono + ')'
             });
             if (resp.status === 'ok') {
-                mostrarToast(`✅ Asistencia registrada: ${persona.nombre}`);
+                mostrarToast('✅ Asistencia registrada: ' + persona.nombre);
                 document.getElementById('inputBusquedaAsistencia').value = '';
                 document.getElementById('resultadosAsistencia').innerHTML = '';
                 cargarDatos();
@@ -1083,141 +1079,203 @@
     function renderizarTablaAsistencias(lista) {
         const tbody = document.getElementById('tablaAsistencias');
         if (lista.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#6b7280;">Aún no hay asistencias registradas en este evento.</td></tr>`;
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#6b7280;">Aún no hay asistencias registradas en este evento.</td></tr>';
             return;
         }
-        tbody.innerHTML = lista.map(a => `
-            <tr>
-                <td><strong>${a.nombre}</strong></td>
-                <td>${a.localidad}</td>
-                <td>${a.negocio}</td>
-                <td>${a.hora}</td>
-            </tr>
-        `).join('');
+        tbody.innerHTML = lista.map(a =>
+            '<tr>' +
+                '<td><strong>' + a.nombre + '</strong></td>' +
+                '<td>' + a.localidad + '</td>' +
+                '<td>' + a.negocio + '</td>' +
+                '<td>' + a.hora + '</td>' +
+            '</tr>'
+        ).join('');
     }
 
     // =========================================================
-    // SECCIÓN 3: DIRECTORIO
-// =========================================================
-function setFiltroCategoria(cat) {
-filtroCategoriaActual = cat;
-['todos', 'jovenes', 'negocios', 'hijos'].forEach(c => {
-document.getElementById(filtro-\${c}).classList.toggle('active', c === cat);
-});
-renderizarTablaDirectorio();
-}
-function obtenerDirectorioFiltrado() {
-const filtro = normalizarTexto(document.getElementById('filtroTablaDirectorio').value);
-return directorio.filter(p => {
-if (filtroCategoriaActual === 'jovenes' && p.esJoven !== 'Sí') return false;
-if (filtroCategoriaActual === 'negocios' && p.tieneNegocio !== 'Sí') return false;
-if (filtroCategoriaActual === 'hijos' && p.tieneHijos !== 'Sí') return false;
-if (!filtro) return true;
-return normalizarTexto(p.nombre).includes(filtro) ||
-       normalizarTexto(p.localidad).includes(filtro) ||
-       normalizarTexto(p.telefono).includes(filtro) ||
-       normalizarTexto(p.nombreNegocio).includes(filtro);
-});
-}
-function renderizarTablaDirectorio() {
-const tbody = document.getElementById('tablaDirectorioBody');
-const filtrados = obtenerDirectorioFiltrado();
-if (filtrados.length === 0) {
-tbody.innerHTML = <tr><td colspan="6" style="text-align:center; color:#6b7280;">No se encontraron registros con este filtro.</td></tr>;
-return;
-}
-tbody.innerHTML = filtrados.map(p => {
-const edadTxt = p.edad !== '' && p.edad !== undefined ? \${p.edad} años : '';
-const jovenBadge = p.esJoven === 'Sí' ? <span class="badge-joven">Joven</span> : '';
-const hijosTxt = p.tieneHijos === 'Sí' ? p.cantidadHijos ({p.sexoHijos}) : 'No';
-const negocioHtml = p.tieneNegocio === 'Sí'
-? <span class="badge-negocio">🏪 \${p.nombreNegocio}</span>
-: 'No';
-return `
-${p.nombre}
+    // SECCIÓN 3: DIRECTORIO COMPLETO, FILTROS Y EDICIÓN
+    // =========================================================
+    function setFiltroCategoria(cat) {
+        filtroCategoriaActual = cat;
+        ['todos', 'jovenes', 'negocios', 'hijos'].forEach(c => {
+            document.getElementById('filtro-' + c).classList.toggle('active', c === cat);
+        });
+        renderizarTablaDirectorio();
+    }
 
-${edadTxt}
-${jovenBadge}
-${p.telefono}${p.localidad}${hijosTxt}${negocioHtml}✏️ Editar`;
-}).join('');
-}
-function exportarDirectorioFiltrado() {
-const lista = obtenerDirectorioFiltrado();
-if (lista.length === 0) {
-alert("No hay datos para exportar con el filtro actual.");
-return;
-}
-let csv = '\uFEFFNombre Completo,Fecha Nacimiento,Edad,Joven 18-30,Telefono,Localidad/Fracc,Tiene Hijos,Cantidad Hijos,Sexo Hijos,Tiene Negocio,Nombre Negocio\n';
-lista.forEach(p => {
-csv += "\${p.nombre}","p.fechaNac","{p.edad}","p.esJoven","{p.telefono}","p.localidad","{p.tieneHijos}","p.cantidadHijos","{p.sexoHijos}","p.tieneNegocio","{p.nombreNegocio}"\n;
-});
-const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-const link = document.createElement('a');
-link.href = URL.createObjectURL(blob);
-link.download = padron_\({filtroCategoriaActual}_\){new Date().toISOString().slice(0,10)}.csv;
-link.click();
-}
-// =========================================================
-// SECCIÓN 4: ESTADÍSTICAS CON FILTRO POR LOCALIDAD
-// =========================================================
-function actualizarSelectorZonasEstadisticas() {
-const select = document.getElementById('filtroZonaEstadisticas');
-const valorActual = select.value;
-// Obtener todas las localidades/fraccionamientos únicos registrados
-const zonasUnicas = [...new Set(directorio.map(p => p.localidad).filter(Boolean))].sort();
-select.innerHTML = <option value="TODAS">Todas las localidades y fraccionamientos (\${directorio.length})</option> +
-zonasUnicas.map(z => {
-const count = directorio.filter(p => p.localidad === z).length;
-return <option value="z">{z} (\({count})</option>; }).join('');  if (valorActual && (valorActual === 'TODAS' \vert{}\vert{} zonasUnicas.includes(valorActual))) { select.value = valorActual; } }  function renderizarEstadisticas() { const zonaSeleccionada = document.getElementById('filtroZonaEstadisticas').value;  // Filtrar directorio y asistencias según la zona elegida const dirFiltrado = zonaSeleccionada === 'TODAS' ? directorio : directorio.filter(p => p.localidad === zonaSeleccionada);  const asisFiltradas = zonaSeleccionada === 'TODAS' ? asistencias : asistencias.filter(a => a.localidad === zonaSeleccionada);  const total = dirFiltrado.length; const jovenes = dirFiltrado.filter(p => p.esJoven === 'Sí').length; const negocios = dirFiltrado.filter(p => p.tieneNegocio === 'Sí').length; const conHijos = dirFiltrado.filter(p => p.tieneHijos === 'Sí'); const totalNinos = conHijos.reduce((acc, p) => acc + (Number(p.cantidadHijos) \vert{}\vert{} 0), 0);  const pct = (n) => total > 0 ? Math.round((n / total) * 100) : 0;  document.getElementById('st-total').textContent = total; document.getElementById('st-jovenes').textContent = jovenes; document.getElementById('st-jovenes-pct').textContent = \){pct(jovenes)}% del grupo;
-document.getElementById('st-negocios').textContent = negocios;
-document.getElementById('st-negocios-pct').textContent = \${pct(negocios)}% del grupo;
-document.getElementById('st-hijos').textContent = conHijos.length;
-document.getElementById('st-total-ninos').textContent = \${totalNinos} hijos en total;
-document.getElementById('st-asistencias').textContent = asisFiltradas.length;
-const eventosUnicos = new Set(asisFiltradas.map(a => a.evento)).size;
-document.getElementById('st-eventos-cnt').textContent = En \${eventosUnicos} eventos;
-// 1. Gráfica de barras por Localidad (siempre muestra comparativa general)
-const totalGeneral = directorio.length;
-const pctGen = (n) => totalGeneral > 0 ? Math.round((n / totalGeneral) * 100) : 0;
-const conteoLoc = {};
-directorio.forEach(p => {
-const loc = p.localidad || 'Sin especificar';
-conteoLoc[loc] = (conteoLoc[loc] || 0) + 1;
-});
-const sortedLoc = Object.entries(conteoLoc).sort((a, b) => b[1] - a[1]);
-const maxLoc = sortedLoc.length > 0 ? sortedLoc[0][1] : 1;
-document.getElementById('chartLocalidades').innerHTML = sortedLoc.length === 0
-? <p style="color:#6b7280; font-size:0.88rem;">Sin datos registrados aún.</p>
-: sortedLoc.map(([loc, cant]) => `
-loc {loc === zonaSeleccionada ? '👈' : ''}
-cant ({pctGen(cant)}%)
-`).join('');// 2. Gráfica de barras por Evento (filtrada por la zona seleccionada)
-const conteoEv = {};
-asisFiltradas.forEach(a => {
-const ev = a.evento || 'Sin evento';
-conteoEv[ev] = (conteoEv[ev] || 0) + 1;
-});
-const sortedEv = Object.entries(conteoEv).sort((a, b) => b [1] - a [1]);
-const maxEv = sortedEv.length > 0 ? sortedEv [0] [1] : 1;
-document.getElementById('chartEventos').innerHTML = sortedEv.length === 0
-? <p style="color:#6b7280; font-size:0.88rem;">Sin asistencias registradas para esta selección.</p>
-: sortedEv.map(([ev, cant]) => `
-${ev}
-${cant} asistentes
-`).join('');// 3. Desglose de Hijos (filtrado por la zona seleccionada)
-const soloNinos = conHijos.filter(p => p.sexoHijos === 'Niño(s)').length;
-const soloNinas = conHijos.filter(p => p.sexoHijos === 'Niña(s)').length;
-const ambos = conHijos.filter(p => p.sexoHijos === 'Niño y Niña').length;
-document.getElementById('chartHijos').innerHTML = conHijos.length === 0
-? <p style="color:#6b7280; font-size:0.88rem;">Sin familias con hijos registradas en esta selección.</p>
-: `
-${soloNinos}
-Familias con Niño(s)
-${soloNinas}
-Familias con Niña(s)
-${ambos}
-Niño y Niña
-`;
+    function obtenerDirectorioFiltrado() {
+        const filtro = normalizarTexto(document.getElementById('filtroTablaDirectorio').value);
+        return directorio.filter(p => {
+            if (filtroCategoriaActual === 'jovenes' && p.esJoven !== 'Sí') return false;
+            if (filtroCategoriaActual === 'negocios' && p.tieneNegocio !== 'Sí') return false;
+            if (filtroCategoriaActual === 'hijos' && p.tieneHijos !== 'Sí') return false;
+
+            if (!filtro) return true;
+            return normalizarTexto(p.nombre).includes(filtro) ||
+                   normalizarTexto(p.localidad).includes(filtro) ||
+                   normalizarTexto(p.telefono).includes(filtro) ||
+                   normalizarTexto(p.nombreNegocio).includes(filtro);
+        });
+    }
+
+    function renderizarTablaDirectorio() {
+        const tbody = document.getElementById('tablaDirectorioBody');
+        const filtrados = obtenerDirectorioFiltrado();
+
+        if (filtrados.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#6b7280;">No se encontraron registros con este filtro.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = filtrados.map(p => {
+            const edadTxt = p.edad !== '' && p.edad !== undefined ? p.edad + ' años' : '';
+            const jovenBadge = p.esJoven === 'Sí' ? '<span class="badge-joven">Joven</span>' : '';
+            const hijosTxt = p.tieneHijos === 'Sí' ? p.cantidadHijos + ' (' + p.sexoHijos + ')' : 'No';
+            const negocioHtml = p.tieneNegocio === 'Sí'
+                ? '<span class="badge-negocio">🏪 ' + p.nombreNegocio + '</span>'
+                : 'No';
+
+            return '<tr>' +
+                '<td><strong>' + p.nombre + '</strong><br><span style="font-size:0.78rem; color:#6b7280;">' + edadTxt + '</span> ' + jovenBadge + '</td>' +
+                '<td>' + p.telefono + '</td>' +
+                '<td>' + p.localidad + '</td>' +
+                '<td>' + hijosTxt + '</td>' +
+                '<td>' + negocioHtml + '</td>' +
+                '<td><button type="button" class="btn-edit" onclick="abrirModalEditar(\'' + p.id + '\')">✏️ Editar</button></td>' +
+            '</tr>';
+        }).join('');
+    }
+
+    function exportarDirectorioFiltrado() {
+        const lista = obtenerDirectorioFiltrado();
+        if (lista.length === 0) {
+            alert("No hay datos para exportar con el filtro actual.");
+            return;
+        }
+        let csv = '\uFEFFNombre Completo,Fecha Nacimiento,Edad,Joven 18-30,Telefono,Localidad/Fracc,Tiene Hijos,Cantidad Hijos,Sexo Hijos,Tiene Negocio,Nombre Negocio\n';
+        lista.forEach(p => {
+            csv += '"' + p.nombre + '","' + p.fechaNac + '","' + p.edad + '","' + p.esJoven + '","' + p.telefono + '","' + p.localidad + '","' + p.tieneHijos + '","' + p.cantidadHijos + '","' + p.sexoHijos + '","' + p.tieneNegocio + '","' + p.nombreNegocio + '"\n';
+        });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'padron_' + filtroCategoriaActual + '_' + new Date().toISOString().slice(0, 10) + '.csv';
+        link.click();
+    }
+
+    // =========================================================
+    // SECCIÓN 4: ESTADÍSTICAS CON FILTRO POR LOCALIDAD
+    // =========================================================
+    function actualizarSelectorZonasEstadisticas() {
+        const select = document.getElementById('filtroZonaEstadisticas');
+        const valorActual = select.value;
+
+        const zonasUnicas = [...new Set(directorio.map(p => p.localidad).filter(Boolean))].sort();
+
+        select.innerHTML = '<option value="TODAS">Todas las localidades y fraccionamientos (' + directorio.length + ')</option>' +
+            zonasUnicas.map(z => {
+                const count = directorio.filter(p => p.localidad === z).length;
+                return '<option value="' + z + '">' + z + ' (' + count + ')</option>';
+            }).join('');
+
+        if (valorActual && (valorActual === 'TODAS' || zonasUnicas.includes(valorActual))) {
+            select.value = valorActual;
+        }
+    }
+
+    function renderizarEstadisticas() {
+        const zonaSeleccionada = document.getElementById('filtroZonaEstadisticas').value;
+
+        const dirFiltrado = zonaSeleccionada === 'TODAS'
+            ? directorio
+            : directorio.filter(p => p.localidad === zonaSeleccionada);
+
+        const asisFiltradas = zonaSeleccionada === 'TODAS'
+            ? asistencias
+            : asistencias.filter(a => a.localidad === zonaSeleccionada);
+
+        const total = dirFiltrado.length;
+        const jovenes = dirFiltrado.filter(p => p.esJoven === 'Sí').length;
+        const negocios = dirFiltrado.filter(p => p.tieneNegocio === 'Sí').length;
+        const conHijos = dirFiltrado.filter(p => p.tieneHijos === 'Sí');
+        const totalNinos = conHijos.reduce((acc, p) => acc + (Number(p.cantidadHijos) || 0), 0);
+
+        const pct = (n) => total > 0 ? Math.round((n / total) * 100) : 0;
+
+        document.getElementById('st-total').textContent = total;
+        document.getElementById('st-jovenes').textContent = jovenes;
+        document.getElementById('st-jovenes-pct').textContent = pct(jovenes) + '% del grupo';
+        document.getElementById('st-negocios').textContent = negocios;
+        document.getElementById('st-negocios-pct').textContent = pct(negocios) + '% del grupo';
+        document.getElementById('st-hijos').textContent = conHijos.length;
+        document.getElementById('st-total-ninos').textContent = totalNinos + ' hijos en total';
+        document.getElementById('st-asistencias').textContent = asisFiltradas.length;
+
+        const eventosUnicos = new Set(asisFiltradas.map(a => a.evento)).size;
+        document.getElementById('st-eventos-cnt').textContent = 'En ' + eventosUnicos + ' eventos';
+
+        // 1. Gráfica de barras por Localidad
+        const totalGeneral = directorio.length;
+        const pctGen = (n) => totalGeneral > 0 ? Math.round((n / totalGeneral) * 100) : 0;
+        const conteoLoc = {};
+        directorio.forEach(p => {
+            const loc = p.localidad || 'Sin especificar';
+            conteoLoc[loc] = (conteoLoc[loc] || 0) + 1;
+        });
+        const sortedLoc = Object.entries(conteoLoc).sort((a, b) => b[1] - a[1]);
+        const maxLoc = sortedLoc.length > 0 ? sortedLoc[0][1] : 1;
+
+        document.getElementById('chartLocalidades').innerHTML = sortedLoc.length === 0
+            ? '<p style="color:#6b7280; font-size:0.88rem;">Sin datos registrados aún.</p>'
+            : sortedLoc.map(([loc, cant]) => {
+                const marca = loc === zonaSeleccionada ? ' 👈' : '';
+                const ancho = (cant / maxLoc) * 100;
+                return '<div class="bar-row">' +
+                    '<div class="bar-header"><span>' + loc + marca + '</span><span>' + cant + ' (' + pctGen(cant) + '%)</span></div>' +
+                    '<div class="bar-track"><div class="bar-fill" style="width:' + ancho + '%;"></div></div>' +
+                '</div>';
+            }).join('');
+
+        // 2. Gráfica de barras por Evento
+        const conteoEv = {};
+        asisFiltradas.forEach(a => {
+            const ev = a.evento || 'Sin evento';
+            conteoEv[ev] = (conteoEv[ev] || 0) + 1;
+        });
+        const sortedEv = Object.entries(conteoEv).sort((a, b) => b[1] - a[1]);
+        const maxEv = sortedEv.length > 0 ? sortedEv[0][1] : 1;
+
+        document.getElementById('chartEventos').innerHTML = sortedEv.length === 0
+            ? '<p style="color:#6b7280; font-size:0.88rem;">Sin asistencias registradas para esta selección.</p>'
+            : sortedEv.map(([ev, cant]) => {
+                const ancho = (cant / maxEv) * 100;
+                return '<div class="bar-row">' +
+                    '<div class="bar-header"><span>' + ev + '</span><span>' + cant + ' asistentes</span></div>' +
+                    '<div class="bar-track"><div class="bar-fill" style="width:' + ancho + '%; background:#15803d;"></div></div>' +
+                '</div>';
+            }).join('');
+
+        // 3. Desglose de Hijos
+        const soloNinos = conHijos.filter(p => p.sexoHijos === 'Niño(s)').length;
+        const soloNinas = conHijos.filter(p => p.sexoHijos === 'Niña(s)').length;
+        const ambos = conHijos.filter(p => p.sexoHijos === 'Niño y Niña').length;
+
+        document.getElementById('chartHijos').innerHTML = conHijos.length === 0
+            ? '<p style="color:#6b7280; font-size:0.88rem;">Sin familias con hijos registradas en esta selección.</p>'
+            : '<div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; text-align:center;">' +
+                '<div style="background:#eff6ff; padding:12px; border-radius:8px;">' +
+                    '<strong style="font-size:1.3rem; color:#1d4ed8;">' + soloNinos + '</strong>' +
+                    '<div style="font-size:0.8rem; color:#374151;">Familias con Niño(s)</div>' +
+                '</div>' +
+                '<div style="background:#fdf2f8; padding:12px; border-radius:8px;">' +
+                    '<strong style="font-size:1.3rem; color:#be185d;">' + soloNinas + '</strong>' +
+                    '<div style="font-size:0.8rem; color:#374151;">Familias con Niña(s)</div>' +
+                '</div>' +
+                '<div style="background:#f0fdf4; padding:12px; border-radius:8px;">' +
+                    '<strong style="font-size:1.3rem; color:#15803d;">' + ambos + '' +
+'Niño y Niña' +
+'' +
+'';
 }
 // =========================================================
 // MODAL DE EDICIÓN
@@ -1251,14 +1309,14 @@ manejarCambioLocalidad('edit');
 document.getElementById('editInputOtraUbicacion').value = locGuardada;
 }
 const tieneHijos = persona.tieneHijos === 'Sí';
-document.querySelector(input[name="editTieneHijos"][value="${tieneHijos ? 'Sí' : 'No'}"]).checked = true;
+document.querySelector('input[name="editTieneHijos"][value="' + (tieneHijos ? 'Sí' : 'No') + '"]').checked = true;
 toggleHijos(tieneHijos, 'edit');
 if (tieneHijos) {
 document.getElementById('editCantidadHijos').value = persona.cantidadHijos || 1;
 document.getElementById('editSexoHijos').value = persona.sexoHijos !== 'N/A' ? persona.sexoHijos : '';
 }
 const tieneNeg = persona.tieneNegocio === 'Sí';
-document.querySelector(input[name="editTieneNegocio"][value="${tieneNeg ? 'Sí' : 'No'}"]).checked = true;
+document.querySelector('input[name="editTieneNegocio"][value="' + (tieneNeg ? 'Sí' : 'No') + '"]').checked = true;
 toggleNegocio(tieneNeg, 'edit');
 if (tieneNeg) {
 document.getElementById('editNombreNegocio').value = persona.nombreNegocio !== 'N/A' ? persona.nombreNegocio : '';
@@ -1295,7 +1353,7 @@ nombreNegocio: tieneNegocio === 'Sí' ? document.getElementById('editNombreNegoc
 try {
     const resp = await apiCall({ action: 'editarRegistro', persona });
     if (resp.status === 'ok') {
-        mostrarToast(`✅ Datos actualizados: ${persona.nombre}`);
+        mostrarToast('✅ Datos actualizados: ' + persona.nombre);
         cerrarModalEditar();
         cargarDatos();
     } else {
