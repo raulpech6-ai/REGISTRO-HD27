@@ -75,7 +75,6 @@
         .radio-group { display: flex; gap: 20px; margin-bottom: 14px; }
         .radio-group label { display: flex; align-items: center; gap: 6px; font-weight: 500; cursor: pointer; }
         
-        /* Pestañas principales */
         .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
         @media (max-width: 520px) {
             .tabs { grid-template-columns: repeat(2, 1fr); }
@@ -117,7 +116,6 @@
             font-weight: 600;
         }
 
-        /* Estadísticas */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
@@ -140,7 +138,6 @@
         .bar-track { background: #e5e7eb; height: 10px; border-radius: 999px; overflow: hidden; }
         .bar-fill { background: var(--primary); height: 100%; border-radius: 999px; transition: width 0.4s ease; }
 
-        /* Modal de Edición */
         .modal-backdrop {
             position: fixed; inset: 0; background: rgba(0,0,0,0.55);
             display: flex; align-items: center; justify-content: center;
@@ -169,7 +166,6 @@
 
 <div class="container">
 
-    <!-- PANTALLA DE LOGIN POR TELÉFONO -->
     <div id="vista-login" class="card" style="max-width: 420px; margin: 40px auto;">
         <h2 class="card-title">🔐 Acceso al Equipo</h2>
         <p style="font-size: 0.9rem; color: var(--muted); margin-top: 0;">
@@ -182,7 +178,6 @@
         </form>
     </div>
 
-    <!-- APLICACIÓN PRINCIPAL -->
     <div id="app-principal" class="hidden">
         <div class="user-bar">
             <span>👤 Capturista: <strong id="nombreUsuarioActivo"></strong></span>
@@ -192,7 +187,6 @@
             </div>
         </div>
 
-        <!-- PESTAÑAS PRINCIPALES -->
         <div class="tabs">
             <button class="tab active" onclick="cambiarVista('registrar', this)">👤 Registrar</button>
             <button class="tab" onclick="cambiarVista('asistencias', this)">✅ Asistencias</button>
@@ -200,9 +194,7 @@
             <button class="tab" onclick="cambiarVista('estadisticas', this)">📊 Estadísticas</button>
         </div>
 
-        <!-- ========================================================= -->
-        <!-- SECCIÓN 1: REGISTRAR (CONSULTA + NUEVO ALTA)              -->
-        <!-- ========================================================= -->
+        <!-- SECCIÓN 1: REGISTRAR -->
         <div id="vista-registrar">
             <div class="card">
                 <div class="card-title">
@@ -250,7 +242,6 @@
                         <input type="text" id="inputOtraUbicacion" placeholder="Escribe el nombre de la colonia o fraccionamiento">
                     </div>
 
-                    <!-- APARTADO DE HIJOS -->
                     <label>¿Tiene hijos? *</label>
                     <div class="radio-group">
                         <label><input type="radio" name="tieneHijos" value="No" checked onclick="toggleHijos(false, '')"> No</label>
@@ -275,7 +266,6 @@
                         </div>
                     </div>
 
-                    <!-- APARTADO DE NEGOCIO -->
                     <label>¿Tiene algún negocio? *</label>
                     <div class="radio-group">
                         <label><input type="radio" name="tieneNegocio" value="No" checked onclick="toggleNegocio(false, '')"> No</label>
@@ -292,9 +282,7 @@
             </div>
         </div>
 
-        <!-- ========================================================= -->
-        <!-- SECCIÓN 2: ASISTENCIAS (EVENTO ACTIVO + PASE DE LISTA)    -->
-        <!-- ========================================================= -->
+        <!-- SECCIÓN 2: ASISTENCIAS -->
         <div id="vista-asistencias" class="hidden">
             <div class="card">
                 <div class="card-title">
@@ -341,9 +329,7 @@
             </div>
         </div>
 
-        <!-- ========================================================= -->
-        <!-- SECCIÓN 3: DIRECTORIO COMPLETO Y EDICIÓN                  -->
-        <!-- ========================================================= -->
+        <!-- SECCIÓN 3: DIRECTORIO -->
         <div id="vista-directorio" class="hidden">
             <div class="card">
                 <div class="card-title">
@@ -378,9 +364,7 @@
             </div>
         </div>
 
-        <!-- ========================================================= -->
-        <!-- SECCIÓN 4: ESTADÍSTICAS CON FILTRO POR ZONA               -->
-        <!-- ========================================================= -->
+        <!-- SECCIÓN 4: ESTADÍSTICAS -->
         <div id="vista-estadisticas" class="hidden">
             <div class="card" style="padding: 14px 18px;">
                 <label style="margin-bottom: 6px;">📍 Filtrar estadísticas por Localidad o Fraccionamiento:</label>
@@ -435,10 +419,8 @@
     </div>
 
 </div>
-
-<!-- ========================================================= -->
-<!-- MODAL PARA EDITAR REGISTRO                                -->
-<!-- ========================================================= -->
+<!-- FIN PARTE 1 -->
+    <!-- MODAL PARA EDITAR REGISTRO -->
 <div id="modalEditar" class="modal-backdrop hidden">
     <div class="modal-card">
         <div class="card-title">
@@ -481,7 +463,6 @@
                 <input type="text" id="editInputOtraUbicacion" placeholder="Escribe el nombre">
             </div>
 
-            <!-- HIJOS EN EDICIÓN -->
             <label>¿Tiene hijos? *</label>
             <div class="radio-group">
                 <label><input type="radio" name="editTieneHijos" value="No" onclick="toggleHijos(false, 'edit')"> No</label>
@@ -506,7 +487,6 @@
                 </div>
             </div>
 
-            <!-- NEGOCIO EN EDICIÓN -->
             <label>¿Tiene algún negocio? *</label>
             <div class="radio-group">
                 <label><input type="radio" name="editTieneNegocio" value="No" onclick="toggleNegocio(false, 'edit')"> No</label>
@@ -529,7 +509,7 @@
 <div id="toast"></div>
 
 <script>
-       const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwVxSQDDf_XhQl5Fw42aFry785btJLSwh0FQuWIJhCHewLHLR95wdY6jO8PFO5vKIrC/exec";
+    const SCRIPT_URL = "https://google.com";
 
     const LISTA_LOCALIDADES = [
         "Centro", "Kantoyná", "Xcuyún", "Blanca Rosa", "Beatriz Velasco",
@@ -619,7 +599,7 @@
         setTimeout(() => { t.style.display = 'none'; }, 3200);
     }
 
-        async function apiCall(payload) {
+    async function apiCall(payload) {
         const res = await fetch(SCRIPT_URL, {
             method: 'POST',
             headers: {
@@ -629,7 +609,6 @@
         });
         return await res.json();
     }
-
 
     async function iniciarSesion(e) {
         e.preventDefault();
@@ -648,7 +627,7 @@
                 alert(resp.message || "Número no autorizado.");
             }
         } catch (err) {
-            alert("Error de conexión. Verifica tu internet o la URL del Script.");
+            alert("Error de conexión. Verifica tu internet o la configuración del Script.");
         } finally {
             btn.disabled = false;
             btn.textContent = "Ingresar";
@@ -817,9 +796,6 @@
         if (!mostrar) input.value = '';
     }
 
-    // =========================================================
-    // SECCIÓN 1: REGISTRAR
-    // =========================================================
     function buscarEnDirectorio() {
         const texto = normalizarTexto(document.getElementById('inputBusquedaDirectorio').value);
         const cont = document.getElementById('resultadosDirectorio');
@@ -922,9 +898,6 @@
         }
     }
 
-    // =========================================================
-    // SECCIÓN 2: ASISTENCIAS
-    // =========================================================
     function toggleNuevoEvento() {
         const panel = document.getElementById('panelNuevoEvento');
         panel.classList.toggle('hidden');
@@ -1096,9 +1069,6 @@
         ).join('');
     }
 
-    // =========================================================
-    // SECCIÓN 3: DIRECTORIO COMPLETO, FILTROS Y EDICIÓN
-    // =========================================================
     function setFiltroCategoria(cat) {
         filtroCategoriaActual = cat;
         ['todos', 'jovenes', 'negocios', 'hijos'].forEach(c => {
@@ -1167,9 +1137,6 @@
         link.click();
     }
 
-    // =========================================================
-    // SECCIÓN 4: ESTADÍSTICAS CON FILTRO POR LOCALIDAD
-    // =========================================================
     function actualizarSelectorZonasEstadisticas() {
         const select = document.getElementById('filtroZonaEstadisticas');
         const valorActual = select.value;
@@ -1218,7 +1185,6 @@
         const eventosUnicos = new Set(asisFiltradas.map(a => a.evento)).size;
         document.getElementById('st-eventos-cnt').textContent = 'En ' + eventosUnicos + ' eventos';
 
-        // 1. Gráfica de barras por Localidad
         const totalGeneral = directorio.length;
         const pctGen = (n) => totalGeneral > 0 ? Math.round((n / totalGeneral) * 100) : 0;
         const conteoLoc = {};
@@ -1240,7 +1206,6 @@
                 '</div>';
             }).join('');
 
-        // 2. Gráfica de barras por Evento
         const conteoEv = {};
         asisFiltradas.forEach(a => {
             const ev = a.evento || 'Sin evento';
@@ -1259,7 +1224,6 @@
                 '</div>';
             }).join('');
 
-        // 3. Desglose de Hijos
         const soloNinos = conHijos.filter(p => p.sexoHijos === 'Niño(s)').length;
         const soloNinas = conHijos.filter(p => p.sexoHijos === 'Niña(s)').length;
         const ambos = conHijos.filter(p => p.sexoHijos === 'Niño y Niña').length;
@@ -1276,23 +1240,23 @@
                     '<div style="font-size:0.8rem; color:#374151;">Familias con Niña(s)</div>' +
                 '</div>' +
                 '<div style="background:#f0fdf4; padding:12px; border-radius:8px;">' +
-                    '<strong style="font-size:1.3rem; color:#15803d;">' + ambos + '' +
-'Niño y Niña' +
-'' +
-'';
-}
-// =========================================================
-// MODAL DE EDICIÓN
-// =========================================================
-function abrirModalEditar(idPersona) {
-const persona = directorio.find(p => String(p.id) === String(idPersona));
-if (!persona) return;
-document.getElementById('editId').value = persona.id;
-document.getElementById('editNombre').value = persona.nombre;
-document.getElementById('editFechaNac').value = persona.fechaNac || '';
-mostrarClasificacionEdad('edit');
-document.getElementById('editTelefono').value = persona.telefono;
-const locGuardada = String(persona.localidad || '');
+                    '<strong style="font-size:1.3rem; color:#15803d;">' + ambos + '</strong>' +
+                    '<div style="font-size:0.8rem; color:#374151;">Niño y Niña</div>' +
+                '</div>' +
+            '</div>';
+    }
+
+    function abrirModalEditar(idPersona) {
+        const persona = directorio.find(p => String(p.id) === String(idPersona));
+        if (!persona) return;
+
+        document.getElementById('editId').value = persona.id;
+        document.getElementById('editNombre').value = persona.nombre;
+        document.getElementById('editFechaNac').value = persona.fechaNac || '';
+        mostrarClasificacionEdad('edit');
+        document.getElementById('editTelefono').value = persona.telefono;
+
+        const locGuardada = String(persona.localidad || '');
 if (locGuardada.startsWith('Fracc. ')) {
 const nombreFracc = locGuardada.replace('Fracc. ', '').trim();
 document.getElementById('editSelectLocalidad').value = 'Fraccionamiento';
@@ -1370,3 +1334,9 @@ try {
     btn.textContent = "Guardar Cambios";
 }
 }
+
+
+
+```
+
+
