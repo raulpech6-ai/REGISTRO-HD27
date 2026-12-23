@@ -529,7 +529,7 @@
 <div id="toast"></div>
 
 <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwVxSQDDf_XhQl5Fw42aFry785btJLSwh0FQuWIJhCHewLHLR95wdY6jO8PFO5vKIrC/exec";
+       const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwVxSQDDf_XhQl5Fw42aFry785btJLSwh0FQuWIJhCHewLHLR95wdY6jO8PFO5vKIrC/exec";
 
     const LISTA_LOCALIDADES = [
         "Centro", "Kantoyná", "Xcuyún", "Blanca Rosa", "Beatriz Velasco",
@@ -619,13 +619,17 @@
         setTimeout(() => { t.style.display = 'none'; }, 3200);
     }
 
-    async function apiCall(payload) {
+        async function apiCall(payload) {
         const res = await fetch(SCRIPT_URL, {
             method: 'POST',
+            headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
+            },
             body: JSON.stringify(payload)
         });
         return await res.json();
     }
+
 
     async function iniciarSesion(e) {
         e.preventDefault();
